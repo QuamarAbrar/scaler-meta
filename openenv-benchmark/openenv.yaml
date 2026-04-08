@@ -1,0 +1,104 @@
+## OpenEnv CLI Metadata Specification
+## Frontend Engineering & UI Debugging Benchmark
+
+name: Frontend-Engineering-Env-v1
+version: "1.0.0"
+description: >
+  An OpenEnv-compliant reinforcement learning benchmark for evaluating
+  LLM agents on high-fidelity frontend engineering tasks. Includes 3
+  difficulty tiers (Easy, Medium, Hard) covering layout architecture,
+  design system application, and cinematic animation injection.
+
+author: OpenEnv-Hackathon
+license: MIT
+
+entry_point: environment:FrontendEvalEnv
+inference_script: inference.py
+
+environment:
+  observation_space:
+    type: object
+    fields:
+      current_code_state:
+        type: string
+        description: The broken or incomplete code the agent must fix.
+      feedback:
+        type: string
+        description: Grader feedback from the previous step.
+      task_id:
+        type: integer
+        description: Active task index (0, 1, or 2).
+      task_difficulty:
+        type: string
+        enum: [Easy, Medium, Hard]
+      task_description:
+        type: string
+        description: Human-readable task objective.
+
+  action_space:
+    type: object
+    fields:
+      task_id:
+        type: integer
+        description: Must match the active task_id from the observation.
+        range: [0, 2]
+      code_payload:
+        type: string
+        description: The agent's corrected code submission.
+        min_length: 1
+
+  reward:
+    type: float
+    range: [0.0, 1.0]
+    description: >
+      Score from the task-specific grader (0.0–1.0) minus hallucination
+      penalty (-0.2 if generic UI library imports like @mui/material are
+      detected). Clamped to [0.0, 1.0].
+
+  done_condition: >
+    True if the agent achieves a perfect score (1.0) or exhausts the
+    maximum step budget (5 steps per task).
+
+tasks:
+  - id: 0
+    difficulty: Easy
+    name: Architecture Fix
+    grading_criteria:
+      - token: "grid"
+        weight: 0.333
+      - token: "grid-cols-12"
+        weight: 0.333
+      - token: "col-span-7"
+        weight: 0.333
+
+  - id: 1
+    difficulty: Medium
+    name: Midnight Luxe Design System
+    grading_criteria:
+      - token: "#0D0D12"
+        weight: 0.25
+      - token: "#C9A84C"
+        weight: 0.25
+      - token: "font-serif-italic"
+        weight: 0.25
+      - token: "backdrop-blur"
+        weight: 0.25
+
+  - id: 2
+    difficulty: Hard
+    name: Cinematic GSAP Animation
+    grading_criteria:
+      - token: "gsap.context()"
+        weight: 0.20
+      - token: "matchMedia('(prefers-reduced-motion: reduce)')"
+        weight: 0.20
+      - token: "power4.out"
+        weight: 0.20
+      - token: "ScrollTrigger"
+        weight: 0.20
+      - token: "stagger:"
+        weight: 0.20
+
+docker:
+  port: 7860
+  base_image: python:3.10-slim

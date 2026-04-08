@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Quantum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,200;0,300;0,400;0,600;0,700;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Nova Quantum</a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#cta">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section id="hero" class="hero">
+    <svg class="noise-overlay" width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <filter id="noise-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="6" seed="123"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noise-filter)" fill="rgba(0, 0, 0, 0.05)"/>
+    </svg>
+    <div class="hero-content">
+      <h1 class="hero-headline">Empowering Cybersecurity Excellence</h1>
+      <p class="hero-subline">Proactive threat detection and expert-led incident response for a safer digital world</p>
+    </div>
+  </section>
+  <section id="features" class="features">
+    <h2 class="features-headline">Advanced Features</h2>
+    <div class="features-cards">
+      <div class="feature-card">
+        <h3 class="feature-card-headline">Overlapping Card Stack</h3>
+        <p class="feature-card-subline">Interactive UI pattern for enhanced user experience</p>
+      </div>
+      <div class="feature-card">
+        <h3 class="feature-card-headline">Live Data Feed</h3>
+        <p class="feature-card-subline">Real-time threat detection and monitoring</p>
+      </div>
+      <div class="feature-card">
+        <h3 class="feature-card-headline">Grid Scheduler</h3>
+        <p class="feature-card-subline">Efficient task management and automation</p>
+      </div>
+    </div>
+  </section>
+  <section id="case-studies" class="case-studies">
+    <h2 class="case-studies-headline">Real-World Success Stories</h2>
+    <div class="case-studies-grid">
+      <div class="case-study">
+        <img src="https://images.unsplash.com/photo-1618226178561-6c7a1f9f4c9e?w=400&q=80" alt="Case Study 1">
+        <h3 class="case-study-headline">Nova Quantum Helps XYZ Corporation Enhance Cybersecurity</h3>
+        <p class="case-study-subline">Proactive threat detection and expert-led incident response for a safer digital world</p>
+      </div>
+      <div class="case-study">
+        <img src="https://images.unsplash.com/photo-1621503275891-6c5a7c8b6a3c?w=400&q=80" alt="Case Study 2">
+        <h3 class="case-study-headline">Nova Quantum Partners with ABC Company to Improve Cybersecurity Posture</h3>
+        <p class="case-study-subline">Unified cybersecurity platform for simplified risk management</p>
+      </div>
+      <div class="case-study">
+        <img src="https://images.unsplash.com/photo-1633116117325-431a91f2f5c5?w=400&q=80" alt="Case Study 3">
+        <h3 class="case-study-headline">Nova Quantum Enables DEF Agency to Enhance Incident Response Capabilities</h3>
+        <p class="case-study-subline">Expert-led incident response for enhanced business resilience</p>
+      </div>
+    </div>
+  </section>
+  <section id="cta" class="cta">
+    <h2 class="cta-headline">Get Started with Nova Quantum</h2>
+    <p class="cta-subline">Empowering cybersecurity excellence for a safer digital world</p>
+    <button class="cta-button">Sign Up</button>
+    <div class="radial-glow"></div>
+  </section>
+  <footer class="footer">
+    <p class="footer-copyright">&copy; 2023 Nova Quantum. All rights reserved.</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.0/gsap.min.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
